@@ -1,20 +1,39 @@
 {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const links = (p) => {
-    const a = [];
-    if (p.code) a.push(`<a target="_blank" rel="noopener" href="${esc(p.code)}" aria-label="Code for ${esc(p.name)}">GitHub</a>`);
-    return a.length ? `<div class="links">${a.join("")}</div>` : "";
+  const chips = (t) => `<ul class="chips">${t.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const button = (p) => (p.code ? `<a target="_blank" rel="noopener" class="go" href="${esc(p.code)}" aria-label="${esc(p.name)} on GitHub">View on GitHub</a>` : "");
+  const head = (p) => `<div class="top"><h3>${esc(p.name)}</h3><span class="when-tag">${p.year}</span></div><p>${esc(p.text)}</p>`;
+  const photo = (p) => (p.img ? `<div class="pic"><img src="img/${esc(p.img)}.webp" width="${p.size[0]}" height="${p.size[1]}" loading="lazy" alt="Screenshot of ${esc(p.name)}"></div>` : "");
+  const card = (p) => (p.wide
+    ? `<div class="card wide-card"><div class="info"><div class="lead-in"><div>${head(p)}${chips(p.tech)}${button(p)}</div><ul class="points">${p.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+       <h4>${esc(p.shotsTitle)}</h4><div class="shots">${p.shots.map((s) => `<figure><div class="pic"><img src="img/${esc(s.img)}.webp" width="${s.size[0]}" height="${s.size[1]}" loading="lazy" alt="Screenshot of ${esc(s.name)}"></div><figcaption><b>${esc(s.name)}</b>${esc(s.text)}</figcaption></figure>`).join("")}</div></div></div>`
+    : `<div class="card">${photo(p)}<div class="info">${p.img ? `<span class="tag">${esc(DATA.groups[p.group])}</span>` : ""}${head(p)}${chips(p.tech)}${button(p)}</div></div>`);
+
+  // Project cards slide in from the left and right, once, as they scroll into view.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.remove("from-left", "from-right"); seen.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -10% 0px" });
+  const slideIn = () => {
+    seen.disconnect();
+    if (still) return;
+    for (const box of [$("grid"), $("list")]) [...box.children].forEach((el, i) => {
+      const oneColumn = el.offsetWidth > box.offsetWidth * 0.8;
+      const right = oneColumn ? i % 2 : el.offsetLeft - box.offsetLeft > box.offsetWidth / 3;
+      el.classList.add(right ? "from-right" : "from-left");
+      seen.observe(el);
+    });
   };
-  const body = (p) => `<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><p class="meta">${p.year}. ${p.tech.map(esc).join(", ")}</p>${links(p)}`;
 
   const show = (g) => {
     const on = DATA.projects.filter((p) => g === "all" || p.group === g);
     const big = on.filter((p) => p.group !== "learning"), small = on.filter((p) => p.group === "learning");
-    $("grid").innerHTML = big.map((p) => `<div>${p.img ? `<img src="img/${esc(p.img)}.webp" width="1000" height="563" loading="lazy" alt="Screenshot of ${esc(p.name)}">` : ""}${body(p)}</div>`).join("");
+    $("grid").innerHTML = big.map(card).join("");
     $("grid").hidden = !big.length;
-    $("list").innerHTML = small.map((p) => `<li>${body(p)}</li>`).join("");
+    $("list").innerHTML = small.map((p) => `<li>${card(p)}</li>`).join("");
     $("early").hidden = !small.length;
+    slideIn();
     for (const b of $("filters").children) b.setAttribute("aria-pressed", b.dataset.g === g);
   };
   $("filters").innerHTML = Object.entries({ all: "All", ...DATA.groups }).map(([k, v]) => `<button type="button" data-g="${k}">${esc(v)}</button>`).join("");
@@ -29,11 +48,20 @@
     const w = $("line").clientWidth, h = $("line").clientHeight, n = pts.length;
     const xy = pts.map((p, i) => [((i + 0.5) * w) / n, h - 34 - (p.total / sum) * (h - 90)]);
     const path = xy.map((p) => p.join(",")).join(" L");
-    $("line").innerHTML = `<path class="area" d="M${xy[0][0]},${h - 34} L${path} L${xy[n - 1][0]},${h - 34} Z"/><line class="axis" x1="0" x2="${w}" y1="${h - 34}" y2="${h - 34}"/><path class="stroke" d="M${path}"/>` +
+    $("line").innerHTML = `<path class="area" d="M${xy[0][0]},${h - 34} L${path} L${xy[n - 1][0]},${h - 34} Z"/><line class="axis" x1="0" x2="${w}" y1="${h - 34}" y2="${h - 34}"/><path class="stroke" pathLength="1" d="M${path}"/>` +
       xy.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="7"/><text class="num" x="${x + 8}" y="${y - 18}">${esc(pts[i].title)}</text><text x="${x}" y="${h - 10}">${pts[i].year}</text>`).join("");
   };
   const lineRO = new ResizeObserver(drawLine);
   lineRO.observe($("line"));
+  // The graph rises from the bottom every time it scrolls into view.
+  if (!still) {
+    $("line").classList.add("grow");
+    const lineSeen = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) $("line").classList.remove("grow");
+      else $("line").classList.add("grow");
+    });
+    lineSeen.observe($("line").parentElement);
+  }
 
   $("profiles").innerHTML = DATA.profiles.map((p) => `<li><h3>${esc(p.site)}</h3><p class="stat">${esc(p.stat)}</p><p>${esc(p.text)}</p><div class="links"><a target="_blank" rel="noopener" href="${esc(p.url)}">View ${esc(p.site)} profile</a></div></li>`).join("");
   const top = Math.max(...DATA.contests.map((c) => c[1]));

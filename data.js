@@ -2,7 +2,9 @@
 
    Add a project: copy one { ... } block in `projects`, put it at the top, edit it.
      group:  "systems" | "ai" | "fullstack" | "learning"
-     img:    optional file in /img     code:   optional GitHub link
+     img:    optional file in /img, without .webp
+     wide / points / shots: optional, for a full-width detailed card (see the first project)
+       code:   optional GitHub link
    Add a certificate: put the PDF or image in /certificates, then add to `certificates`:
      { name: "AWS Cloud Practitioner", by: "Amazon", year: "2026", file: "certificates/aws.pdf" }
    The certificates section stays hidden until the list has at least one entry. */
@@ -18,40 +20,54 @@ const DATA = {
   },
 
   projects: [
-    { name: "Yash Bank", year: 2026, group: "ai", img: "bank", code: GH + "banking-ai-agent",
+    { name: "Real-time delivery dispatch engine", year: 2026, group: "systems", wide: true, code: GH + "Real-Time-Delivery-Dispatch-Engine",
+      text: "An API that gives delivery apps rider matching, live tracking and delivery-time quotes, so they don't have to build their own dispatch system.",
+      points: [
+        "Matches waiting orders to free riders every 2 seconds, using a Hungarian algorithm I wrote from scratch on real road times. Pickup time was 11% lower than with greedy matching at a lunch-rush hotspot.",
+        "Three dispatch instances split the city between them. If one fails, the others take over its zones in about 10 seconds.",
+        "No rider can hold two orders, and a retried request never creates a second one.",
+        "Each app gets its own API keys, rate limits, riders and live operations board.",
+      ],
+      shotsTitle: "Two apps I built to test it, both running on the same engine",
+      shots: [
+        { img: "biterush", size: [1000, 625], name: "BiteRush", text: "Food delivery from restaurants, with checkout, live order tracking and an admin panel." },
+        { img: "ordernow", size: [1000, 625], name: "OrderNow", text: "10-minute groceries from dark stores, with its own riders that BiteRush can't see." },
+      ],
+      tech: ["Go", "Kafka", "PostgreSQL", "Valkey", "gRPC", "Valhalla", "React", "MapLibre"] },
+    { name: "Yash Bank", year: 2026, group: "ai", img: "bank", size: [1200, 540], code: GH + "banking-ai-agent",
       text: "A banking app with an AI agent that reads your real balances and transactions, explains your spending and suggests a card that fits it. Transfers use row-level locking, so concurrent requests stay safe.",
       tech: ["Go", "Gin", "LangGraph", "FastAPI", "PostgreSQL", "React"] },
-    { name: "Codify, an online judge", year: 2025, group: "systems", img: "codify", code: GH + "online-judge-with-kubernetes",
+    { name: "Codify, an online judge", year: 2025, group: "systems", img: "codify", size: [1200, 535], code: GH + "online-judge-with-kubernetes",
       text: "Write, run and submit C++ and Python solutions in the browser. Code runs in its own Docker compiler service, which Kubernetes scales up and down with demand.",
       tech: ["Kubernetes", "Docker", "Node.js", "MongoDB", "React"] },
-    { name: "Mutual fund assistant", year: 2025, group: "ai", img: "rag", code: GH + "mutual-fund-rag-assistant",
+    { name: "Mutual fund assistant", year: 2025, group: "ai", img: "rag", size: [1000, 484], code: GH + "mutual-fund-rag-assistant",
       text: "Answers mutual fund questions from a library of 50+ finance PDFs and cites the source document for each answer.",
       tech: ["Python", "LangChain", "RAG", "FAISS", "Streamlit"] },
-    { name: "FindMyRecipe", year: 2025, group: "fullstack", img: "recipe", code: GH + "react-native-food-recipe",
+    { name: "FindMyRecipe", year: 2025, group: "fullstack", img: "recipe", size: [1200, 559], code: GH + "react-native-food-recipe",
       text: "A mobile app for finding recipes by category or search and saving favourites, backed by its own API.",
       tech: ["React Native", "Expo", "Express", "Drizzle", "PostgreSQL"] },
-    { name: "InterviewHub", year: 2023, group: "fullstack", img: "interviewhub", code: GH + "mock-interview-app",
+    { name: "InterviewHub", year: 2023, group: "fullstack", img: "interviewhub", size: [1000, 454], code: GH + "mock-interview-app",
       text: "Matches two people by skill level and time slot for a mock interview, then puts them in a live video call.",
       tech: ["React", "Node.js", "MongoDB", "Firebase", "ZegoCloud"] },
-    { name: "Course Creator", year: 2023, group: "fullstack", img: "course", code: GH + "course-creator",
+    { name: "Course Creator", year: 2023, group: "fullstack", img: "course", size: [1000, 447], code: GH + "course-creator",
       text: "Turns a set of YouTube videos into a structured online course, with creator channels and sign-in.",
       tech: ["Next.js", "MongoDB", "NextAuth", "Cloudinary"] },
-    { name: "Car Bazaar", year: 2023, group: "fullstack", img: "carbazaar", code: GH + "svelte",
+    { name: "Car Bazaar", year: 2023, group: "fullstack", img: "carbazaar", size: [1280, 595], code: GH + "svelte",
       text: "A used-car marketplace where you can browse and search listings and add your own with photos.",
       tech: ["Svelte", "SvelteKit", "Tailwind CSS"] },
-    { name: "IMDb clone", year: 2023, group: "fullstack", img: "imdb", code: GH + "imdb-clone",
+    { name: "IMDb clone", year: 2023, group: "fullstack", img: "imdb", size: [745, 332], code: GH + "imdb-clone",
       text: "Browse popular, top-rated and upcoming films, with a detail page for each one.",
       tech: ["React", "React Router"] },
-    { name: "E-gallery", year: 2023, group: "fullstack", img: "egallery",
+    { name: "E-gallery", year: 2023, group: "fullstack", img: "egallery", size: [1000, 450],
       text: "Cloud photo storage with accounts and shareable links for every image.",
       tech: ["React", "Express", "MongoDB", "JWT"] },
-    { name: "MetaTunes", year: 2023, group: "fullstack", img: "metatunes", code: GH + "music-app",
+    { name: "MetaTunes", year: 2023, group: "fullstack", img: "metatunes", size: [1000, 625], code: GH + "music-app",
       text: "A music player with search, artists, favourites and playlists.",
       tech: ["React", "Redux", "Express", "MongoDB"] },
-    { name: "Skill Point", year: 2023, group: "fullstack", img: "skillpoint",
+    { name: "Skill Point", year: 2023, group: "fullstack", img: "skillpoint", size: [1000, 625],
       text: "A catalogue of free video courses organised by topic, with user accounts.",
       tech: ["Next.js", "Supabase", "Tailwind CSS"] },
-    { name: "WeatherWise", year: 2024, group: "fullstack", img: "weatherwise", code: GH + "nextjs-weather-app",
+    { name: "WeatherWise", year: 2024, group: "fullstack", img: "weatherwise", size: [1000, 625], code: GH + "nextjs-weather-app",
       text: "City weather lookup with a detailed view of current conditions.",
       tech: ["Next.js", "React"] },
 

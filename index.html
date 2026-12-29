@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yash Nigam, backend engineer</title>
+<meta name="theme-color" content="#faf7f5">
 <meta name="description" content="Yash Nigam builds backend and routing systems in Go: dispatch engines, large-dataset APIs and AI agents. Codeforces Expert.">
 <meta property="og:title" content="Yash Nigam, backend engineer">
 <meta property="og:description" content="Dispatch engines, large-dataset APIs and AI agents. Codeforces Expert.">
@@ -14,17 +15,22 @@
 </head>
 <body>
 <header class="band bar">
-  <a class="me" href="#top">Yash Nigam</a>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contests">DSA / C++</a><a id="certnav" href="#certificates" hidden>Certificates</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a class="wide" href="#education">Education</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contests">DSA / C++</a><a id="certnav" href="#certificates" hidden>Certificates</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="top">
   <section class="band hero">
-    <div>
-      <h1>I build the systems behind maps, dispatch and data.</h1>
-      <p>Backend engineer in Mumbai, working mostly in Go. At Genesys International I cut a dataset update from 5 GB to 130 MB. On my own time I built a delivery dispatch engine.</p>
+    <div class="intro">
+      <h1><span class="name">Yash Nigam</span></h1>
+      <p class="lead">Backend engineer building the systems behind maps, dispatch and data.</p>
+      <p>I have an integrated B.Tech and M.Tech in IT from IIITM Gwalior and work mostly in Go. At Genesys International I cut a dataset update from 5 GB to 130 MB. I'm a Codeforces Expert, and I built a dispatch API that any delivery app can plug into.</p>
       <p class="acts"><a target="_blank" rel="noopener" class="btn" href="Yash-Nigam-Resume.pdf">Download resume</a><a target="_blank" rel="noopener" class="btn line" href="https://github.com/coderboy-yash">GitHub</a><a target="_blank" rel="noopener" class="btn line" href="https://www.linkedin.com/in/yash911/">LinkedIn</a></p>
     </div>
-    <img src="img/dispatch.webp" width="1440" height="900" alt="Live tracking screen from my dispatch engine: a rider following a road route to the customer in Bengaluru">
+    <img src="img/dispatch.webp" width="1440" height="900" alt="Live order tracking in BiteRush, running on my dispatch engine: a rider on the way to the customer in Bengaluru">
+  </section>
+
+  <section class="band tint edu" id="education">
+    <h2>Education</h2>
+    <article><p class="when">Sep 2021 to May 2026</p><div><h3>Indian Institute of Information Technology and Management, Gwalior</h3><p>Integrated B.Tech and M.Tech in Information Technology</p></div></article>
   </section>
 
   <section class="band red" id="dispatch">
@@ -33,9 +39,9 @@
         <h2>Real-time delivery dispatch engine</h2>
         <p>The system that decides which rider gets each order, offered as an API any delivery app can plug into. It matches orders to riders by real road travel time, using the Hungarian algorithm on top of Valhalla, and it recovers when a rider or a server disappears.</p>
         <p class="tech">Go, Kafka, PostgreSQL, Valkey, gRPC, Valhalla, React</p>
-        <p class="acts"><a target="_blank" rel="noopener" class="btn white" href="https://github.com/coderboy-yash/Real-Time-Delivery-Dispatch-Engine">View the code</a><a target="_blank" rel="noopener" class="btn ghost" href="https://github.com/coderboy-yash/Real-Time-Delivery-Dispatch-Engine/blob/main/docs/demo/dispatch-engine-showcase.mp4">Watch the 75-second demo</a></p>
+        <p class="acts"><a target="_blank" rel="noopener" class="btn white" href="https://github.com/coderboy-yash/Real-Time-Delivery-Dispatch-Engine">View the code</a></p>
       </div>
-      <img src="img/dispatch-platform.webp" width="1200" height="750" loading="lazy" alt="Engine health dashboard showing nine healthy components and live throughput">
+      <img src="img/dispatch-ops.webp" width="1200" height="750" loading="lazy" alt="Operations map of Bengaluru showing every rider live">
     </div>
     <dl class="nums">
       <div><dt>0 lost orders</dt><dd>in a 300-order burst at about 80 orders a second</dd></div>
@@ -49,12 +55,12 @@
   <section class="band tint" id="journey">
     <h2>From web pages to APIs that power other apps</h2>
     <p>What I was building each year, and what I learned to get there.</p>
-    <svg id="line" class="graph" role="img" aria-label="Rising line showing my path from web pages in 2022 to APIs in 2026"></svg>
+    <div><svg id="line" class="graph" role="img" aria-label="Rising line showing my path from web pages in 2022 to APIs in 2026"></svg></div>
     <ol id="steps" class="steps"></ol>
   </section>
 
   <section class="band" id="projects">
-    <div class="head"><h2>More projects</h2><div class="filters" id="filters" role="group" aria-label="Filter projects"></div></div>
+    <div class="head"><h2>Projects</h2><div class="filters" id="filters" role="group" aria-label="Filter projects"></div></div>
     <div id="grid" class="grid"></div>
     <div id="early"><h3>Early builds</h3><p>Smaller projects where I learned a new tool.</p><ul id="list" class="list"></ul></div>
     <p><a target="_blank" rel="noopener" class="more" href="https://github.com/coderboy-yash?tab=repositories">See all my repositories on GitHub</a></p>
@@ -62,11 +68,10 @@
   </section>
 
   <section class="band tint" id="work">
-    <h2>Work and education</h2>
+    <h2>Work experience</h2>
     <article><p class="when">Jan 2026 to now</p><div><h3>Backend Developer, Genesys International</h3><p>Mumbai. Joined as an intern, full-time since June 2026.</p>
       <ul><li>Cut dataset updates from <b>5 GB to 130 MB</b>, about 97% smaller.</li><li>Tuned a third-party computation engine and wrote optimization algorithms for results about <b>25% faster</b>.</li><li>Built Go services and REST APIs that serve large datasets to web and mobile clients.</li><li>Own deployment of 3+ services on AWS with Docker.</li><li>Tuned PostgreSQL queries and Redis and MinIO caching, improving response times by about 25%.</li></ul></div></article>
     <article><p class="when">Oct 2023 to Apr 2024</p><div><h3>Frontend Web Developer Intern, SortWind</h3><p>Remote. Delivered 20+ React dashboard pages and refactored 50+ shared components for a work-tracking product.</p><img class="shot" src="img/tracktime.webp" width="762" height="314" loading="lazy" alt="Tracktime dashboard showing active, idle and away team members"></div></article>
-    <article><p class="when">2021 to 2026</p><div><h3>Integrated B.Tech and M.Tech in IT, IIITM Gwalior</h3><p>Indian Institute of Information Technology and Management.</p></div></article>
     <article class="tools"><p class="when">Tools</p><div><p><b>Languages</b> Go, C++, Python, TypeScript, JavaScript, SQL</p><p><b>Backend</b> gRPC, REST, Kafka, PostgreSQL, Redis, MongoDB</p><p><b>Infrastructure</b> AWS, Docker, Kubernetes, GitHub Actions, Linux</p><p><b>AI</b> LangGraph, LangChain, RAG, vector databases</p></div></article>
   </section>
 
